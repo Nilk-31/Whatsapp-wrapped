@@ -1,0 +1,27 @@
+{
+  "couple": ["Tom", "Auriane"],
+  "period": { "start": "11 avril 2026", "end": "29 décembre 2026", "calendarDays": 263, "activeDays": 256 },
+  "messages": { "total": 21924, "Tom": 10915, "Auriane": 11009, "dailyAverage": 83.4 },
+  "activity": {
+    "topHour": { "hour": "23 h", "count": 3866 },
+    "secondHour": { "hour": "00 h", "count": 2288 },
+    "topDay": { "day": "dimanche", "count": 3974 },
+    "topMonth": { "month": "juillet", "count": 5357 },
+    "recordDay": { "date": "15 juillet 2026", "count": 683 },
+    "quietDays": [{ "date": "19 octobre 2026", "count": 2 }, { "date": "21 octobre 2026", "count": 2 }]
+  },
+  "habits": {
+    "firstMessageOfDay": { "Tom": 146, "Auriane": 110 },
+    "lastMessageOfDay": { "Tom": 106, "Auriane": 150 }
+  },
+  "love": { "totalMessages": 94, "Tom": 51, "Auriane": 43, "phrase": "je t'aime" },
+  "records": {
+    "longestPause": "64 h 45 min 22 s",
+    "longestStreak": { "Auriane": 85, "Tom": 74 },
+    "longestMessage": {
+      "sender": "Tom", "date": "27 mai 2026", "time": "23 h 40", "words": 349, "characters": 2101,
+      "quote": "Que les étoiles continuent de danser au-dessus de ton existence comme si l'univers lui-même refusait de t'abandonner au silence. ✨"
+    }
+  },
+  "method": "Calculé à partir de l'export WhatsApp fourni. Les 21 924 entrées comptent les messages non vides des deux participants, en excluant la ligne d'information de chiffrement. Les appels WhatsApp exportés sous forme de lignes séparées ne sont pas comptés comme messages."
+}
