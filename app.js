@@ -1,0 +1,35 @@
+const slides = [
+{type:'intro',eyebrow:'UNE ANNÉE À DEUX',title:'Notre histoire,\nen messages.',subtitle:'Tom <span>♥</span> Auriane',note:'Un petit voyage au cœur de notre année 2026.'},
+{type:'big',eyebrow:'ÇA EN FAIT, DES MOTS…',title:'21 924',unit:'messages échangés',subtitle:'Et pas un seul qui ne raconte un petit bout de nous.',chips:['263 jours analysés','256 jours à se parler','83,4 messages / jour']},
+{type:'split',eyebrow:'À DEUX, C’EST MIEUX',title:'On se répondait…',subtitle:'Presque autant de messages des deux côtés. Comme quoi, on est deux à être bavards.',tom:'10 915',auriane:'11 009',tp:49.8,ap:50.2},
+{type:'habits',eyebrow:'NOS PETITES HABITUDES',title:'Notre rendez-vous\npréféré ?',subtitle:'Quand le monde ralentit et que nos téléphones s’allument.',stats:[['23 h','3 866 messages','Heure la plus active'],['00 h','2 288 messages','Juste après minuit'],['Dimanche','3 974 messages','Jour le plus actif'],['Juillet','5 357 messages','Mois le plus actif']]},
+{type:'record',eyebrow:'LA JOURNÉE MÉMORABLE',title:'15 juillet 2026',number:'683',unit:'messages en une seule journée',subtitle:'Notre record. On avait visiblement beaucoup de choses à se raconter.'},
+{type:'rhythm',eyebrow:'QUI OUVRE ET QUI FERME LE BAL ?',title:'Nos petits rituels',subtitle:'Sur les journées où il y a eu des messages :',rows:[{label:'Premier message',a:146,b:110,first:'Tom'},{label:'Dernier message',a:106,b:150,first:'Auriane'}]},
+{type:'love',eyebrow:'LES MOTS QUI COMPTENT',title:'94 fois…',unit:'« je t’aime »',subtitle:'51 fois de Tom, 43 fois d’Auriane. Et sûrement encore plus ressenti. ❤️',love:[51,43]},
+{type:'records',eyebrow:'QUELQUES RECORDS',title:'On a repoussé\nles limites.',stats:[['64 h 45 min','La plus longue pause entre deux messages'],['85 messages','La plus longue série d’Auriane'],['74 messages','La plus longue série de Tom'],['Tom · 349 mots','Le plus long message · 27 mai à 23 h 40']],quote:'« Que les étoiles continuent de danser au-dessus de ton existence… » ✨'},
+{type:'final',eyebrow:'ET CE N’EST QUE LE DÉBUT…',title:'La suite\ns’écrit à deux.',quote:'Au final, ce ne sont pas les statistiques qui comptent, mais toutes les petites conversations qui ont construit notre histoire. ❤️',footer:'Merci pour tous ces messages. Et vivement les prochains.'}
+];
+let index=0,direction=1;
+const story=document.querySelector('#story'),progress=document.querySelector('#progress'),current=document.querySelector('#current'),prev=document.querySelector('#prev'),next=document.querySelector('#next'),hint=document.querySelector('#hint'),total=document.querySelector('#total');
+total.textContent=String(slides.length).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderSlide(s){
+const heading=`<p class="eyebrow">${s.eyebrow}</p><h1>${esc(s.title).replace(/\n/g,'<br>')}</h1>`;
+if(s.type==='intro')return `<article class="slide slide-intro"><div class="orbit orbit-a">✦</div><div class="orbit orbit-b">♥</div><div class="intro-heart">♥</div>${heading}<p class="couple">${s.subtitle}</p><p class="support">${s.note}</p><div class="bottom-tag">WHATSAPP WRAPPED · 2026</div></article>`;
+if(s.type==='big')return `<article class="slide slide-big">${heading}<div class="giant-number">${s.title}</div><p class="unit">${s.unit}</p><p class="support">${s.subtitle}</p><div class="chip-row">${s.chips.map(x=>`<span>${x}</span>`).join('')}</div></article>`;
+if(s.type==='split')return `<article class="slide">${heading}<div class="duo"><div class="person tom"><span class="person-dot">T</span><strong>${s.tom}</strong><small>Tom</small></div><div class="person auriane"><span class="person-dot">A</span><strong>${s.auriane}</strong><small>Auriane</small></div></div><div class="bar"><span style="width:${s.tp}%"></span><span style="width:${s.ap}%"></span></div><p class="support">${s.subtitle}</p></article>`;
+if(s.type==='habits')return `<article class="slide">${heading}<p class="support">${s.subtitle}</p><div class="habit-grid">${s.stats.map((x,i)=>`<div class="habit-card"><span class="habit-icon">${['☾','✧','♡','✦'][i]}</span><strong>${x[0]}</strong><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div></article>`;
+if(s.type==='record')return `<article class="slide slide-record">${heading}<div class="record-number">${s.number}</div><p class="unit">${s.unit}</p><p class="date-pill">${s.title}</p><p class="support">${s.subtitle}</p><span class="sparkle">✦</span></article>`;
+if(s.type==='rhythm')return `<article class="slide">${heading}<p class="support">${s.subtitle}</p><div class="rhythm-list">${s.rows.map(r=>`<div class="rhythm-card"><h2>${r.label}</h2><div class="rhythm-values"><span><b>${r.a}</b><small>Tom</small></span><span><b>${r.b}</b><small>Auriane</small></span></div><div class="bar"><span style="width:${r.a/(r.a+r.b)*100}%"></span><span style="width:${r.b/(r.a+r.b)*100}%"></span></div><p>${r.first} prend souvent l’initiative ici ✨</p></div>`).join('')}</div></article>`;
+if(s.type==='love')return `<article class="slide slide-love">${heading}<div class="love-mark">♥</div><div class="love-number">${s.title}</div><p class="unit">${s.unit}</p><div class="love-split"><span>Tom <b>51</b></span><span>Auriane <b>43</b></span></div><p class="support">${s.subtitle}</p></article>`;
+if(s.type==='records')return `<article class="slide">${heading}<div class="record-list">${s.stats.map((x,i)=>`<div class="record-line"><span class="record-emoji">${['⌛','💌','💬','✨'][i]}</span><div><strong>${x[0]}</strong><small>${x[1]}</small></div></div>`).join('')}</div><p class="support record-end">${s.quote}</p></article>`;
+return `<article class="slide slide-final">${heading}<div class="final-heart">♥</div><blockquote>${s.quote}</blockquote><p class="support">${s.footer}</p><div class="signature">Tom <span>♥</span> Auriane</div></article>`;
+}
+function show(){story.innerHTML=renderSlide(slides[index]);current.textContent=String(index+1).padStart(2,'0');progress.innerHTML=slides.map((_,i)=>`<span class="${i<=index?'done':''}"></span>`).join('');prev.disabled=index===0;next.textContent=index===slides.length-1?'↻':'→';next.setAttribute('aria-label',index===slides.length-1?'Recommencer':'Écran suivant');hint.textContent=index===slides.length-1?'Revivre votre histoire':'Glisse ou utilise les flèches pour continuer'}
+function go(step){direction=step>=0?1:-1;index=(index+step+slides.length)%slides.length;show()}
+prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}});
+let touchStartX=0,touchStartY=0;
+story.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;touchStartY=e.changedTouches[0].screenY},{passive:true});
+story.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX,dy=e.changedTouches[0].screenY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1)},{passive:true});
+show();
