@@ -109,10 +109,60 @@ blockquote{font-family:var(--serif);font-size:clamp(23px,6.6vw,30px);line-height
 .float{position:fixed;pointer-events:none;z-index:5;animation:fly var(--time) cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes fly{from{transform:translate(-50%,-50%) scale(.3)}to{transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r)) scale(1.2);opacity:0}}
 
+.giant.small{font-size:54px}
+.podium{display:grid;gap:7px;margin-bottom:12px}
+.podium div{display:flex;align-items:center;gap:10px}
+.podium i{font-style:normal;font-size:24px;width:32px}
+.podium div>span{height:14px;border-radius:99px;background:var(--ink);width:calc(var(--w)*65%);transform-origin:left;animation:grow 1.2s .7s cubic-bezier(.16,1,.3,1) both}
+.podium b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.chart{padding:10px 12px 6px;margin-top:8px}
+.chart figcaption{font-size:12px;font-weight:600;margin-bottom:6px}
+.cols{display:flex;align-items:flex-end;gap:3px;height:74px}
+.cols span{flex:1;height:calc(var(--h)*100%);min-height:2px;border-radius:4px 4px 0 0;background:#fff7f280;transform-origin:bottom;animation:column .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.03s + .6s)}
+.cols span.top{background:var(--ink)}
+@keyframes column{from{transform:scaleY(0)}}
+.axis{display:flex;justify-content:space-between;font-size:10px;color:var(--soft);margin-top:3px}
+.axis em{font-style:normal}
+
 @media(max-height:720px){
+  .giant.small{font-size:38px}.podium{gap:3px}.podium i{font-size:19px}.cols{height:48px}
   .slide{padding:10px 0 2px}.lead{font-size:16px}h1{font-size:38px}.text{font-size:13px}.stage{min-height:70px;margin:4px 0}
   .giant{font-size:72px}.unit{font-size:17px;margin-bottom:4px}.trio{margin-top:8px}.habit{padding:8px 12px}.habit strong{font-size:23px}
   .names strong{font-size:31px}.ritual{padding:8px 14px;margin-top:6px}.ritual h2{font-size:19px}.ritual .names strong{font-size:25px}
   .record{padding:6px 0}.record strong{font-size:21px}.bubble{font-size:12px;margin-top:8px}blockquote{font-size:21px}.calendar{padding:8px;gap:3px}.calendar span{padding:2px 0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.playing .progress span.now b{animation-duration:var(--duration)!important}}
+
+[hidden]{display:none!important}
+.quiz{padding:18px;text-align:center}
+.quiz p{font-size:13px;color:var(--soft)}
+.quiz h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:6px 0 16px;text-wrap:balance}
+.quiz div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz button{border:0;border-radius:99px;padding:15px;font-size:17px;font-weight:800;background:var(--tom);color:#10202e}
+.quiz button+button{background:var(--auriane);color:#3a0b25}
+.quiz button:active{transform:scale(.94)}
+.verdict{text-align:center;font-family:var(--serif);font-size:25px;margin-bottom:8px}
+.waiting .progress span.now b{animation-play-state:paused}
+.recap{margin-top:14px;text-align:center}
+.recap p{font-size:16px;color:var(--soft);line-height:1.5}
+.recap b{font-size:28px;font-weight:800;color:var(--ink);margin-right:4px}
+@media(max-height:720px){.quiz{padding:12px}.quiz h2{font-size:23px;margin:4px 0 10px}.quiz button{padding:11px}.verdict{font-size:19px;margin-bottom:4px}.recap{margin-top:6px}.recap p{font-size:13px}.recap b{font-size:20px}}
+
+/* Écran du code, façon téléphone */
+.lock{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;text-align:center;background:radial-gradient(circle at 20% 15%,#c2417f,transparent 55%),radial-gradient(circle at 85% 80%,#4b3bb5,transparent 55%),#1b0a26;transition:opacity .6s,transform .6s}
+.lock.open{opacity:0;transform:scale(1.15);pointer-events:none}
+.clue{font-size:15px;padding:9px 16px;margin-bottom:22px;border-radius:99px;background:#ffffff26;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.lock h1{font-family:inherit;font-size:20px;font-weight:400;white-space:normal;letter-spacing:0}
+.pins{display:flex;gap:22px;margin-top:18px}
+.pins i{width:13px;height:13px;border-radius:50%;border:1px solid #fff}
+.pins i.on{background:#fff}
+.pins.wrong{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-22px)}40%{transform:translateX(18px)}60%{transform:translateX(-12px)}80%{transform:translateX(6px)}}
+.status{height:20px;margin:10px 0;font-size:14px}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px 26px}
+.pad button{height:76px;border-radius:50%;border:0;background:#ffffff2b;font-family:inherit;font-size:34px;font-weight:300;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;transition:background .3s}
+.pad button:active{background:#ffffff8c;transition:none}
+.pad small{font-size:10px;font-weight:700;letter-spacing:2px;margin-top:3px}
+.pad button:nth-child(10){grid-column:2}
+.erase{align-self:center;width:280px;max-width:100%;margin-top:14px;background:none;border:0;font-family:inherit;font-size:16px;text-align:right;padding:8px}
+@media(max-height:660px){.clue{margin-bottom:10px}.pins{margin-top:10px}.status{margin:5px 0}.pad{grid-template-columns:repeat(3,62px);gap:8px 24px}.pad button{height:62px;font-size:28px}.pad small{font-size:8px}.erase{margin-top:4px}}
