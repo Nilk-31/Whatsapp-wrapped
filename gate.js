@@ -7,6 +7,7 @@
 
   async function unlock() {
     busy = true; msg.textContent = 'Ouverture…';
+    await new Promise(done => setTimeout(done, 60)); // laisse le 6e point s’afficher
     try {
       const { salt, iv, data, iterations } = window.PAYLOAD;
       const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
@@ -18,8 +19,8 @@
       document.querySelector('.experience').inert = false;
       lock.classList.add('open'); document.removeEventListener('keydown', typed);
       setTimeout(() => lock.remove(), 700);
-    } catch {
-      msg.textContent = 'Ce n’est pas le bon code.';
+    } catch (error) {
+      msg.textContent = error.name === 'OperationError' ? 'Ce n’est pas le bon code.' : 'Ouvre ce lien directement dans Safari.';
       pins.classList.remove('wrong'); void pins.offsetWidth; pins.classList.add('wrong');
       code = ''; paint(); busy = false;
     }
@@ -35,6 +36,10 @@
     if (/^\d$/.test(e.key)) press(e.key);
     if (e.key === 'Backspace') press('⌫');
   }
-  lock.addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
+  const hit = b => { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 140); press(b.dataset.k); };
+  lock.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b && e.button === 0) { e.preventDefault(); hit(b); } });
+  lock.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail === 0) hit(b); }); // clavier, VoiceOver
+  // pas de zoom ni de défilement sur l’écran du code
+  ['touchmove', 'dblclick', 'gesturestart'].forEach(type => lock.addEventListener(type, e => e.preventDefault(), { passive: false }));
   document.addEventListener('keydown', typed);
 })();
